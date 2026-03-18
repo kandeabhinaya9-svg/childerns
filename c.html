@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Kids Learning World</title>
+
+<style>
+
+/* BODY */
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    color:white;
+}
+
+/* HEADER */
+header{
+    text-align:center;
+    padding:30px;
+    background:rgba(0,0,0,0.7);
+    font-size:28px;
+    box-shadow:0 0 15px black;
+}
+
+/* NAV */
+nav{
+    text-align:center;
+    padding:15px;
+}
+
+nav button{
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(45deg,#ff6a00,#ee0979);
+    color:white;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+nav button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 15px pink;
+}
+
+/* SECTION */
+.section{
+    margin-bottom:50px;
+}
+
+/* IMAGE (FIXED) */
+.full-img{
+    width:90%;
+    height:auto;                 /* FIX */
+    max-height:350px;            /* control size */
+    object-fit:cover;
+    display:block;
+    margin:20px auto;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(0,255,255,0.4);
+    transition:0.4s;
+}
+
+.full-img:hover{
+    transform:scale(1.05);
+}
+
+/* CONTENT BOX */
+.content{
+    width:80%;
+    margin:20px auto;
+    padding:25px;
+    background:rgba(0,0,0,0.6);
+    border-radius:20px;
+    backdrop-filter:blur(10px);
+    box-shadow:0 0 20px rgba(0,255,255,0.3);
+}
+
+/* TEXT */
+h2{
+    color:#00ffff;
+    text-shadow:0 0 10px cyan;
+}
+
+p{
+    line-height:1.7;
+}
+
+.highlight{
+    color:#ffd700;
+    font-weight:bold;
+}
+
+/* LIST */
+ul li{
+    margin:8px 0;
+}
+
+/* BUTTON */
+.main-btn{
+    display:block;
+    margin:40px auto;
+    padding:15px 35px;
+    border:none;
+    border-radius:40px;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.main-btn:hover{
+    box-shadow:0 0 20px cyan;
+    transform:scale(1.1);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+📚 Kids Learning World 🚀  
+<p style="font-size:14px;">Learn • Explore • Grow Smart</p>
+</header>
+
+<nav>
+<button onclick="goQuiz()">Start Learning Journey</button>
+</nav>
+
+<!-- SECTION 1 -->
+<div class="section">
+
+<img src="https://images.unsplash.com/photo-1606326608606-aa0b62935f2b" class="full-img">
+
+<div class="content">
+<h2>🌟 Why Learning is Important?</h2>
+
+<p>
+<span class="highlight">Learning builds a strong foundation for life.</span>  
+It helps improve thinking ability and prepares children for a bright future.
+</p>
+
+<p>
+✔ Improves memory 🧠 <br>
+✔ Builds confidence 💪 <br>
+✔ Increases knowledge 📖 <br>
+✔ Helps achieve dreams 🌟
+</p>
+</div>
+
+</div>
+
+<!-- SECTION 2 -->
+<div class="section">
+
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f" class="full-img">
+
+<div class="content">
+<h2>🚀 Smart Study Techniques</h2>
+
+<p class="highlight">Smart learning means learning with understanding.</p>
+
+<ul>
+<li>⏰ Study daily for short time</li>
+<li>📌 Revise important topics</li>
+<li>🧠 Practice quizzes</li>
+<li>🎮 Learn through games</li>
+<li>❓ Ask questions</li>
+</ul>
+</div>
+
+</div>
+
+<!-- SECTION 3 -->
+<div class="section">
+
+<img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b" class="full-img">
+
+<div class="content">
+<h2>📖 Benefits of Education</h2>
+
+<p>
+<span class="highlight">Education opens doors to opportunities.</span>  
+It improves decision-making and communication skills.
+</p>
+
+<p>
+✔ Better career 💼 <br>
+✔ Strong personality 🌟 <br>
+✔ Real-life problem solving 🧩 <br>
+✔ Better communication 🗣️
+</p>
+</div>
+
+</div>
+
+<!-- EXTRA SECTION -->
+<div class="section">
+
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085" class="full-img">
+
+<div class="content">
+<h2>🎯 Learning + Fun = Success</h2>
+
+<p>
+<span class="highlight">When learning becomes fun, students learn faster.</span>  
+Games and quizzes improve memory, focus, and creativity.
+</p>
+
+<p>
+👉 Learn with interest ❤️ <br>
+👉 Practice regularly 🔁 <br>
+👉 Stay curious 🤔 <br>
+👉 Never give up 💪
+</p>
+</div>
+
+</div>
+
+<button class="main-btn" onclick="goQuiz()">Start Quiz ➡️</button>
+
+<script>
+function goQuiz(){
+    window.location.href="quiz.html";
+}
+</script>
+
+</body>
+</html>

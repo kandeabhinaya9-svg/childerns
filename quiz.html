@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Quiz + Games Zone</title>
+
+<style>
+
+/* BODY */
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background: linear-gradient(270deg,#141e30,#243b55,#1a2a6c);
+    background-size:400% 400%;
+    animation:bgMove 10s infinite alternate;
+    color:white;
+    text-align:center;
+}
+
+@keyframes bgMove{
+    0%{background-position:0%}
+    100%{background-position:100%}
+}
+
+/* HEADER */
+h1{
+    margin-top:20px;
+    text-shadow:0 0 20px cyan;
+}
+
+/* QUIZ CARD */
+.quiz-card{
+    width:75%;
+    margin:30px auto;
+    padding:25px;
+    border-radius:25px;
+    background:rgba(0, 0, 0, 0.068);
+    box-shadow:0 0 40px cyan;
+    border:2px solid rgba(0, 255, 255, 0.169);
+}
+
+/* QUESTION BOX */
+.question-box{
+    background:rgba(58, 230, 230, 0.1);
+    padding:15px;
+    border-radius:15px;
+    margin-bottom:15px;
+    box-shadow:0 0 15px cyan;
+}
+
+/* OPTIONS */
+.option{
+    display:block;
+    margin:10px;
+    padding:10px;
+    border-radius:10px;
+    background:rgba(255,255,255,0.1);
+    cursor:pointer;
+    transition:0.3s;
+}
+
+/* HOVER */
+.option:hover{
+    background:rgba(0,255,255,0.3);
+    transform:scale(1.05);
+}
+
+/* SELECTED */
+input[type="radio"]:checked + span{
+    color:yellow;
+    font-weight:bold;
+    text-shadow:0 0 10px yellow;
+}
+
+/* BUTTON */
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(45deg,#ff416c,#ff4b2b);
+    color:white;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+    box-shadow:0 0 20px pink;
+}
+
+/* NORMAL CARD */
+.card{
+    width:70%;
+    margin:25px auto;
+    padding:20px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(10px);
+}
+
+/* GAME BOX */
+.game-box{
+    display:none;
+    margin-top:15px;
+}
+
+/* GLOW */
+.glow{
+    color:yellow;
+    text-shadow:0 0 12px yellow;
+}
+
+/* MEMORY */
+.memory{
+    display:inline-block;
+    padding:15px;
+    margin:5px;
+    background:gray;
+    cursor:pointer;
+}
+
+/* MOTIVATION */
+#joke{
+    font-size:18px;
+    margin:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🧠 Quiz + Games Zone 🎮</h1>
+
+<!-- QUIZ -->
+<div class="quiz-card">
+
+<div class="question-box">
+<h2 id="q"></h2>
+</div>
+
+<div id="opts"></div>
+
+<button onclick="next()">Next</button>
+<button onclick="finish()">Finish</button>
+
+<h3 id="score"></h3>
+
+</div>
+
+<!-- GAMES -->
+<div class="card">
+
+<h2>🎮 Games</h2>
+<p id="msg">🔒 Locked</p>
+
+<button onclick="show('guess')">Guess</button>
+<button onclick="show('math')">Math</button>
+<button onclick="show('color')">Color</button>
+<button onclick="show('memory')">Memory</button>
+<button onclick="show('click')">Click</button>
+
+<div id="guess" class="game-box">
+<input id="g" type="number">
+<button onclick="checkGuess()">OK</button>
+<p id="gr"></p>
+</div>
+
+<div id="math" class="game-box">
+<p id="mq"></p>
+<input id="m">
+<button onclick="checkMath()">OK</button>
+<p id="mr"></p>
+</div>
+
+<div id="color" class="game-box">
+<input id="c">
+<button onclick="checkColor()">OK</button>
+<p id="cr"></p>
+</div>
+
+<div id="memory" class="game-box">
+<div class="memory" onclick="mem(this)">?</div>
+<div class="memory" onclick="mem(this)">?</div>
+<div class="memory" onclick="mem(this)">?</div>
+<div class="memory" onclick="mem(this)">?</div>
+<p id="memr"></p>
+</div>
+
+<div id="click" class="game-box">
+<button onclick="countClick()">Click!</button>
+<p id="clicks">0</p>
+</div>
+
+</div>
+
+<!-- MOTIVATION -->
+<div class="card">
+<h2>😂 Motivation</h2>
+<p id="joke" class="glow"></p>
+<button onclick="newJoke()">Next 😄</button>
+</div>
+
+<script>
+
+/* QUESTIONS */
+let qs=[
+{q:"Capital of India?",a:["Delhi","Mumbai"],c:"Delhi"},
+{q:"2+5?",a:["7","9"],c:"7"},
+{q:"Sun is a?",a:["Star","Planet"],c:"Star"},
+{q:"Water formula?",a:["H2O","CO2"],c:"H2O"},
+{q:"Largest animal?",a:["Blue Whale","Elephant"],c:"Blue Whale"}
+];
+
+qs.sort(()=>Math.random()-0.5);
+
+let i=0,s=0,unlock=false;
+
+/* LOAD QUESTION */
+function load(){
+    document.getElementById("q").innerHTML=qs[i].q;
+
+    let html="";
+    qs[i].a.forEach(o=>{
+        html+=`
+        <label class="option">
+            <input type="radio" name="o" value="${o}">
+            <span>${o}</span>
+        </label>`;
+    });
+
+    document.getElementById("opts").innerHTML=html;
+}
+
+/* NEXT */
+function next(){
+    let sel=document.querySelector('input[name="o"]:checked');
+    if(sel && sel.value===qs[i].c) s++;
+    i++;
+    if(i<qs.length) load();
+}
+
+/* FINISH */
+function finish(){
+    document.getElementById("score").innerHTML="Score: "+s;
+    if(s>=3){
+        unlock=true;
+        document.getElementById("msg").innerHTML="✅ <span class='glow'>Unlocked!</span>";
+    }
+}
+
+/* SHOW GAME */
+function show(id){
+    if(!unlock){alert("Finish quiz");return;}
+    document.querySelectorAll('.game-box').forEach(g=>g.style.display="none");
+    document.getElementById(id).style.display="block";
+
+    if(id==="guess") rand=Math.floor(Math.random()*5)+1;
+
+    if(id==="math"){
+        let a=Math.floor(Math.random()*10);
+        let b=Math.floor(Math.random()*10);
+        mathAns=a+b;
+        document.getElementById("mq").innerHTML=a+" + "+b;
+    }
+
+    if(id==="color"){
+        let arr=["red","blue","green"];
+        colorAns=arr[Math.floor(Math.random()*3)];
+    }
+}
+
+/* GAME LOGIC */
+let rand,mathAns,colorAns,click=0;
+
+function checkGuess(){
+    let u=document.getElementById("g").value;
+    document.getElementById("gr").innerHTML=(u==rand)?"🎉":"😢 "+rand;
+}
+
+function checkMath(){
+    let u=document.getElementById("m").value;
+    document.getElementById("mr").innerHTML=(u==mathAns)?"🎉":"😢 "+mathAns;
+}
+
+function checkColor(){
+    let u=document.getElementById("c").value.toLowerCase();
+    document.getElementById("cr").innerHTML=(u==colorAns)?"🎉":"😢 "+colorAns;
+}
+
+let memVal=Math.floor(Math.random()*4);
+function mem(el){
+    let idx=[...el.parentNode.children].indexOf(el);
+    document.getElementById("memr").innerHTML=(idx==memVal)?"🎉":"😢";
+}
+
+function countClick(){
+    click++;
+    document.getElementById("clicks").innerHTML=click;
+}
+
+/* JOKES */
+let jokes = [
+"😂 Why did the student eat their homework? Because the teacher said it was a piece of cake!",
+"😴 I studied for 2 hours… but my brain attended only 10 minutes!",
+"📚 Study now, enjoy later 😎",
+"😂 Why did the computer go to school? To improve its memory!",
+"💪 Small steps lead to big success!",
+"😅 Open book → Sleep mode ON!",
+"🚀 Work hard now, play later without tension!",
+"😂 Teacher: Why are you late? Student: My dream was too good to leave!",
+"🌟 Never give up!",
+"🎮 Study first, then play the game!"
+];
+function newJoke(){
+    let r=Math.floor(Math.random()*jokes.length);
+    document.getElementById("joke").innerHTML=jokes[r];
+}
+
+newJoke();
+load();
+
+</script>
+
+</body>
+</html>
